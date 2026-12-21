@@ -1,0 +1,31 @@
+{
+  "name": "web-heliosbenelux",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack --port 3003",
+    "build": "next build",
+    "start": "next start --port 3003",
+    "preview": "node scripts/preview.cjs",
+    "typecheck": "tsc --noEmit",
+    "content:doc": "node scripts/generate-content-doc.cjs",
+    "test": "node --require ./scripts/register-typescript.cjs --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "check:release": "node --require ./scripts/register-typescript.cjs scripts/check-release.ts"
+  },
+  "dependencies": {
+    "@helios/brand-tokens": "workspace:*",
+    "next": "15.5.31",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.7.2",
+    "@playwright/test": "1.66.1"
+  }
+}

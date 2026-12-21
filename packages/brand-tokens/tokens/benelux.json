@@ -1,0 +1,58 @@
+{
+  "$description": "Helios Benelux theme (PRD v0.2, section 9.3). Source of truth for css/benelux.css until Style Dictionary is wired up.",
+  "color": {
+    "ref": {
+      "navy": { "$type": "color", "$value": "#00334C", "$description": "Helios Navy. Primary ground and headings. White text 13.3:1" },
+      "navy-deep": { "$type": "color", "$value": "#002537" },
+      "oranje": { "$type": "color", "$value": "#FF7A1A", "$description": "Benelux Oranje. Accent on navy only (5.1:1). Never text on white" },
+      "oranje-deep": { "$type": "color", "$value": "#C2410C", "$description": "Action colour on light grounds. White text 5.2:1" },
+      "oranje-dark": { "$type": "color", "$value": "#9A3412", "$description": "Hover / pressed. White text 7.3:1" },
+      "amber": { "$type": "color", "$value": "#F5A623", "$description": "Sun glow and charts only" },
+      "ink": { "$type": "color", "$value": "#0B1F2A" },
+      "slate": { "$type": "color", "$value": "#5A6B74", "$description": "Secondary text, 5.5:1 on white" },
+      "mist": { "$type": "color", "$value": "#F4F7F8" },
+      "line": { "$type": "color", "$value": "#E3E8EB" },
+      "teal": { "$type": "color", "$value": "#0E6E8C", "$description": "Data and charts" },
+      "helios-red": { "$type": "color", "$value": "#C8372A", "$description": "Helios sun mark and group footer only" },
+      "white": { "$type": "color", "$value": "#FFFFFF" }
+    },
+    "bg": {
+      "surface": { "$value": "{color.ref.white}" },
+      "subtle": { "$value": "{color.ref.mist}" },
+      "inverse": { "$value": "{color.ref.navy}" }
+    },
+    "text": {
+      "primary": { "$value": "{color.ref.ink}" },
+      "secondary": { "$value": "{color.ref.slate}" },
+      "heading": { "$value": "{color.ref.navy}" },
+      "on-inverse": { "$value": "{color.ref.white}" }
+    },
+    "action": {
+      "primary-bg": { "$value": "{color.ref.oranje-deep}" },
+      "primary-bg-hover": { "$value": "{color.ref.oranje-dark}" },
+      "primary-fg": { "$value": "{color.ref.white}" },
+      "inverse-bg": { "$value": "{color.ref.oranje}" },
+      "inverse-fg": { "$value": "{color.ref.ink}" }
+    },
+    "focus": {
+      "light": { "$value": "{color.ref.navy}" },
+      "dark": { "$value": "{color.ref.oranje}" }
+    }
+  },
+  "font": {
+    "display": { "$type": "fontFamily", "$value": "Montserrat" },
+    "body": { "$type": "fontFamily", "$value": "Inter" }
+  },
+  "radius": {
+    "tag": { "$type": "dimension", "$value": "4px" },
+    "control": { "$type": "dimension", "$value": "8px" },
+    "panel": { "$type": "dimension", "$value": "16px" }
+  },
+  "space": {
+    "1": { "$value": "4px" }, "2": { "$value": "8px" }, "3": { "$value": "12px" }, "4": { "$value": "16px" },
+    "5": { "$value": "24px" }, "6": { "$value": "32px" }, "7": { "$value": "48px" }, "8": { "$value": "64px" }, "9": { "$value": "96px" }
+  },
+  "layout": {
+    "container": { "$value": "1200px" }
+  }
+}

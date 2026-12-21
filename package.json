@@ -1,0 +1,26 @@
+{
+  "name": "helios-web",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "dev:benelux": "pnpm --filter web-heliosbenelux dev",
+    "preview": "pnpm --filter web-heliosbenelux preview",
+    "test": "pnpm --filter web-heliosbenelux test",
+    "test:e2e": "pnpm --filter web-heliosbenelux test:e2e",
+    "check:release": "pnpm --filter web-heliosbenelux check:release"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss": "8.5.35"
+    }
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

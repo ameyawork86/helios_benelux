@@ -1,0 +1,11 @@
+{
+  "name": "@helios/brand-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Helios group design tokens. One CSS file per brand theme; components only reference semantic (tier 2) variables.",
+  "exports": {
+    "./benelux.css": "./css/benelux.css",
+    "./tokens/benelux.json": "./tokens/benelux.json"
+  },
+  "files": ["css", "tokens"]
+}

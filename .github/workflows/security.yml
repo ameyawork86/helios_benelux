@@ -1,0 +1,28 @@
+name: Build and security regression checks
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@9.15.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm audit --audit-level low
+      - run: pnpm test
+      - run: pnpm --filter web-heliosbenelux build
+        env:
+          NEXT_DIST_DIR: .next-verify
+          NEXT_TELEMETRY_DISABLED: 1
+      - run: pnpm --filter web-heliosbenelux exec tsc --noEmit --noUnusedLocals --noUnusedParameters
+      - run: pnpm --filter web-heliosbenelux exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
