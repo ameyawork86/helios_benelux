@@ -13,7 +13,7 @@
     "check:release": "pnpm --filter web-heliosbenelux check:release"
   },
   "devDependencies": {
-    "turbo": "^2.3.0"
+    "turbo": "^2.11.17"
   },
   "pnpm": {
     "overrides": {
