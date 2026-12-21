@@ -17,7 +17,7 @@
     "@helios/brand-tokens": "workspace:*",
     "next": "15.5.31",
     "react": "19.1.10",
-    "react-dom": "19.1.10",
+    "react-dom": "19.3.1",
     "sharp": "0.35.6",
     "zod": "4.6.7"
   },
