@@ -107,7 +107,7 @@ test("HTML policies have unpredictable nonces and cannot use injected nonce head
 test("lead API rejects forgery/config gaps and validates Turnstile before stable-key forwarding", async (t) => {
   const saved = { ...process.env };
   const savedPrivacy = structuredClone(legalPolicies.privacy);
-  Object.assign(legalPolicies.privacy, { approved: true, version: "privacy-2026-12-18-v1", sections: { nl: [{ heading: "Synthetic test", paragraphs: ["Test fixture only"] }], en: [{ heading: "Synthetic test", paragraphs: ["Test fixture only"] }] } });
+  Object.assign(legalPolicies.privacy, { approved: true, version: "privacy-2026-12-18-v1", sections: Object.fromEntries(["nl", "en", "fr", "de"].map((l) => [l, [{ heading: "Synthetic test", paragraphs: ["Test fixture only"] }]])) as typeof legalPolicies.privacy.sections });
   Object.assign(process.env, production, { LEAD_TRUSTED_PROXY: "forwarded", PLATFORM_API_URL: "https://upstream.test", PLATFORM_API_TOKEN: "fake-test-token", NEXT_PUBLIC_TURNSTILE_SITE_KEY: "fake-site-key", TURNSTILE_SECRET_KEY: "fake-secret", LEAD_CONSENT_VERSION: "privacy-2026-12-18-v1" });
   let ip = 1;
   let challenge = { success: true, hostname: "site.test", action: "lead" };

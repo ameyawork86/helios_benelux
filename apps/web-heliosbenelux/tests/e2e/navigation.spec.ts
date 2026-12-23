@@ -57,10 +57,20 @@ test("prefetch is driven by intent instead of requesting the entire menu at star
 
 test("language switching keeps the equivalent page, query, fragment and HTML language", async ({ page }) => {
   await page.goto("/diensten/team-op-afstand?utm_source=test#main");
-  await page.locator(".site-header .lang-switch").click();
+  const choose = async (lang: string) => {
+    await page.locator(".site-header .lang-switch").click();
+    await page.locator(`.site-header .lang-menu__link[hreflang="${lang}"]`).click();
+  };
+  await choose("en");
   await expect(page).toHaveURL(/\/en\/services\/remote-team\?utm_source=test#main$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await page.locator(".site-header .lang-switch").click();
+  await choose("fr");
+  await expect(page).toHaveURL(/\/fr\/services\/equipe-a-distance\?utm_source=test#main$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await choose("de");
+  await expect(page).toHaveURL(/\/de\/leistungen\/remote-team\?utm_source=test#main$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  await choose("nl");
   await expect(page).toHaveURL(/\/diensten\/team-op-afstand\?utm_source=test#main$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "nl-NL");
 });

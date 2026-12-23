@@ -7,8 +7,7 @@ import { ArrowRight, ArrowUpRight, Check } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { ReadingProgress } from "@/components/ReadingProgress";
-import { getCase, publishedCases } from "@/content/cases";
-import { caseSeoTitles } from "@/content/cases/seo-titles";
+import { caseSeoTitle, getCase, publishedCases } from "@/content/cases";
 import { getDictionary } from "@/content/dictionary";
 import { localePath, locales, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, caseJsonLd, pageMetadata } from "@/lib/seo";
@@ -25,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = raw as Locale;
   const c = getCase(slug);
   if (!c) return {};
-  return pageMetadata({ locale, key: "work", rest: [slug], title: caseSeoTitles[slug]?.[locale] ?? c.title[locale], description: c.summary[locale] });
+  return pageMetadata({ locale, key: "work", rest: [slug], title: caseSeoTitle(slug, locale) ?? c.title[locale], description: c.summary[locale] });
 }
 
 /** Case-study template (PRD FR-CS1, FR-CS2): one language per page, outcomes up front. */

@@ -10,7 +10,7 @@ import { ReadingProgress } from "@/components/ReadingProgress";
 import { getDictionary } from "@/content/dictionary";
 import { getInsight, publishedInsights, sortedInsights, type Block } from "@/content/insights";
 import { insightPhoto } from "@/content/media";
-import { localePath, locales, type Locale } from "@/lib/i18n";
+import { htmlLang, localePath, locales, type Locale } from "@/lib/i18n";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { company, siteUrl } from "@/lib/site";
 
@@ -167,7 +167,7 @@ export default async function InsightPage({ params }: Props) {
           headline: a.title[locale],
           description: a.excerpt[locale],
           datePublished: a.date,
-          inLanguage: locale === "nl" ? "nl-NL" : "en",
+          inLanguage: htmlLang[locale],
           mainEntityOfPage: url,
           author: { "@type": "Organization", name: company.brandName },
           publisher: { "@type": "Organization", name: company.brandName, logo: { "@type": "ImageObject", url: `${siteUrl}/icon.png` } },

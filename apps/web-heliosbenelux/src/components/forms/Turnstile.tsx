@@ -16,6 +16,13 @@ const SCRIPT_ID = "cf-turnstile";
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 /** Cloudflare Turnstile (PRD FR-G13). Renders nothing when no site key is configured (local development). */
+const turnstileErrors: Record<string, string> = {
+  nl: "De beveiligingscontrole kon niet laden. Vernieuw de pagina of neem telefonisch contact op.",
+  en: "The security check could not load. Refresh the page or contact us by phone.",
+  fr: "Le contrôle de sécurité n'a pas pu se charger. Actualisez la page ou contactez-nous par téléphone.",
+  de: "Die Sicherheitsprüfung konnte nicht geladen werden. Laden Sie die Seite neu oder rufen Sie uns an.",
+};
+
 export function Turnstile({ onToken, language }: { onToken: (token: string) => void; language: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
@@ -60,7 +67,5 @@ export function Turnstile({ onToken, language }: { onToken: (token: string) => v
   }, [onToken, language]);
 
   if (!siteKey) return null;
-  return <><div ref={ref} className="turnstile" />{failed && <p role="alert">{language === "nl"
-    ? "De beveiligingscontrole kon niet laden. Vernieuw de pagina of neem telefonisch contact op."
-    : "The security check could not load. Refresh the page or contact us by phone."}</p>}</>;
+  return <><div ref={ref} className="turnstile" />{failed && <p role="alert">{turnstileErrors[language] ?? turnstileErrors.en}</p>}</>;
 }

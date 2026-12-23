@@ -1,6 +1,6 @@
-import type { CaseStudy } from "../case-types";
+import type { CaseStudyBase } from "../case-types";
 
-export const batchC: CaseStudy[] = [
+export const batchC: CaseStudyBase[] = [
   {
     slug: "telematics-fleet-management",
     published: true,

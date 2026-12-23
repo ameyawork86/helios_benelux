@@ -1,5 +1,6 @@
 import type { CaseFaq, L } from "./case-types";
-import { company, facts } from "@/lib/site";
+import { clientCountries, company, facts } from "@/lib/site";
+import { faqI18n } from "./faq-i18n";
 
 /**
  * Frequently asked questions per page (AEO/GEO, docs/seo-aeo-geo-guide.md section 6).
@@ -11,8 +12,9 @@ export type FaqKey = "home" | "approach" | "contact" | "team" | "advice" | "ai" 
 
 const weeks = facts.startWeeks.value;
 const city = company.address.city;
+const list = (items: string[], and: string) => `${items.slice(0, -1).join(", ")} ${and} ${items[items.length - 1]}`;
 
-export const faqs: Record<FaqKey, L<CaseFaq[]>> = {
+const baseFaqs: Record<FaqKey, Pick<L<CaseFaq[]>, "nl" | "en">> = {
   home: {
     nl: [
       {
@@ -39,6 +41,18 @@ export const faqs: Record<FaqKey, L<CaseFaq[]>> = {
         q: "Voor welke sectoren werkt Helios Benelux?",
         a: "Helios Benelux en de Helios-groep bouwden software voor onder meer de zorg, maakindustrie, bouw, mobiliteit en logistiek, retail en e-commerce, IT en communicatie, onderwijs, verzekeringen, fintech en detachering. De cases op de pagina Ons werk laten per sector zien wat er is gebouwd en met welke technologie.",
       },
+      {
+        q: "Waar werkt het ontwikkelteam van Helios Benelux?",
+        a: `Het ontwikkelteam werkt vanuit het engineeringcentrum van de Helios-groep in Vadodara, India, waar Helios sinds 2006 software bouwt. De Nederlandse technisch architect en projectmanager werken vanuit ${city} en zijn je vaste aanspreekpunt. India loopt 3,5 uur (zomer) tot 4,5 uur (winter) voor op Nederland, dus de werkdagen overlappen elke ochtend en vroege middag.`,
+      },
+      {
+        q: "Werkt Helios Benelux ook voor bedrijven in België en Luxemburg?",
+        a: `Ja. Helios Benelux werkt voor opdrachtgevers in Nederland, België en Luxemburg. Kennismaken kan op kantoor in ${city}, bij jou op locatie of online. Het team en de werkwijze zijn hetzelfde: een Nederlandse tech lead en een ontwikkelteam dat jij samenstelt, binnen ${weeks} weken van start.`,
+      },
+      {
+        q: "Is Helios Benelux onderdeel van een groter bedrijf?",
+        a: `Ja. ${company.legalName} is onderdeel van de Helios-groep, in 2006 opgericht in Vadodara, India. De groep telt ${facts.engineers.value} engineers en specialisten en heeft bedrijven in India, Nederland, Finland, Zwitserland en de Verenigde Staten. Klanten van de groep zitten in ${list(clientCountries.nl, "en")}.`,
+      },
     ],
     en: [
       {
@@ -64,6 +78,18 @@ export const faqs: Record<FaqKey, L<CaseFaq[]>> = {
       {
         q: "Which sectors does Helios Benelux work for?",
         a: "Helios Benelux and the Helios group have built software for healthcare, manufacturing, construction, mobility and logistics, retail and e-commerce, IT and communication, education, insurance, fintech and staffing, among others. The case studies under Our work show per sector what was built and with which technology.",
+      },
+      {
+        q: "Where does the Helios Benelux development team work?",
+        a: `The development team works from the Helios group's engineering centre in Vadodara, India, where Helios has built software since 2006. The Dutch technical architect and project manager work from ${city} and are your fixed point of contact. India is 3.5 hours (summer) to 4.5 hours (winter) ahead of the Netherlands, so working days overlap every morning and early afternoon.`,
+      },
+      {
+        q: "Does Helios Benelux also work for companies in Belgium and Luxembourg?",
+        a: `Yes. Helios Benelux works for clients in the Netherlands, Belgium and Luxembourg. You can meet us at the office in ${city}, at your location or online. The team and the way of working are the same: a Dutch tech lead and a development team you put together, ready to start within ${weeks} weeks.`,
+      },
+      {
+        q: "Is Helios Benelux part of a larger company?",
+        a: `Yes. ${company.legalName} is part of the Helios group, founded in 2006 in Vadodara, India. The group has ${facts.engineers.value} engineers and specialists and companies in India, the Netherlands, Finland, Switzerland and the United States. Group clients are based in ${list(clientCountries.en, "and")}.`,
       },
     ],
   },
@@ -224,7 +250,7 @@ export const faqs: Record<FaqKey, L<CaseFaq[]>> = {
       },
       {
         q: "Welke data- en AI-oplossingen bouwt Helios Benelux?",
-        a: "Helios Benelux bouwt datamodellen en dataplatforms in Azure, Power BI-dashboards voor dagelijks gebruik en AI-toepassingen zoals voorspellend onderhoud, computer vision en rijgedragsanalyse. De cases laten onder meer realtime Power BI-dashboards voor liftonderhoud en IoT- en AI-software voor CNC-machines zien.",
+        a: "Helios Benelux bouwt AI-agents en generatieve AI-toepassingen die werken met je eigen documenten en data, datamodellen en dataplatforms in Azure, Power BI-dashboards voor dagelijks gebruik en AI-toepassingen zoals voorspellend onderhoud, computer vision en rijgedragsanalyse. De cases laten onder meer realtime Power BI-dashboards voor liftonderhoud en IoT- en AI-software voor CNC-machines zien.",
       },
       {
         q: "Hoe gaat Helios Benelux om met AVG, NIS2 en de AI-verordening?",
@@ -234,6 +260,14 @@ export const faqs: Record<FaqKey, L<CaseFaq[]>> = {
         q: "Wat is het voordeel van Power BI-dashboards?",
         a: "Power BI-dashboards brengen data uit verschillende systemen samen in één actueel overzicht dat je team zelf kan filteren en delen. Helios Benelux ontwerpt de datamodellen eronder, zodat de cijfers kloppen, snel laden en iedereen met dezelfde definities werkt, van management tot de werkvloer.",
       },
+      {
+        q: "Wat levert een AI-audit van Helios Benelux op?",
+        a: "Een AI-audit van Helios Benelux brengt in kaart waar AI tijd of geld bespaart en wat daarvoor nodig is. We bekijken processen, data, beveiliging en de AI-tools die je al gebruikt. Je krijgt een rapport met de beste toepassingen, de risico's onder de AVG en de AI-verordening, en een plan met kosten en planning.",
+      },
+      {
+        q: "Kan Helios Benelux AI toevoegen aan software die we al hebben?",
+        a: "Ja. Helios Benelux voegt AI-functies toe aan bestaande web-, mobiele en bedrijfsapplicaties via API's, zonder alles opnieuw te bouwen. Denk aan slim zoeken, samenvattingen, gegevens uit formulieren halen en een assistent die antwoordt uit je eigen documenten, met je bestaande toegangsrechten.",
+      },
     ],
     en: [
       {
@@ -242,7 +276,7 @@ export const faqs: Record<FaqKey, L<CaseFaq[]>> = {
       },
       {
         q: "Which data and AI solutions does Helios Benelux build?",
-        a: "Helios Benelux builds data models and data platforms in Azure, Power BI dashboards for daily use and AI solutions such as predictive maintenance, computer vision and driver behaviour analysis. The case studies include real-time Power BI dashboards for lift maintenance and IoT and AI software for CNC machines.",
+        a: "Helios Benelux builds AI agents and generative AI applications that work with your own documents and data, data models and data platforms in Azure, Power BI dashboards for daily use and AI solutions such as predictive maintenance, computer vision and driver behaviour analysis. The case studies include real-time Power BI dashboards for lift maintenance and IoT and AI software for CNC machines.",
       },
       {
         q: "How does Helios Benelux handle GDPR, NIS2 and the EU AI Act?",
@@ -251,6 +285,14 @@ export const faqs: Record<FaqKey, L<CaseFaq[]>> = {
       {
         q: "What are the benefits of Power BI dashboards?",
         a: "Power BI dashboards bring data from different systems together in one up-to-date view that your team can filter and share themselves. Helios Benelux designs the data models underneath, so the figures are right, load quickly and everyone works with the same definitions, from management to the shop floor.",
+      },
+      {
+        q: "What does an AI audit from Helios Benelux deliver?",
+        a: "An AI audit from Helios Benelux shows where AI saves time or money and what it takes. We review processes, data, security and the AI tools you already use. You get a report with the best use cases, the risks under the GDPR and the EU AI Act, and a plan with cost and timeline.",
+      },
+      {
+        q: "Can Helios Benelux add AI to software we already have?",
+        a: "Yes. Helios Benelux adds AI features to existing web, mobile and business applications through APIs, without a rebuild. Think of smart search, summaries, data extraction from forms and an assistant that answers from your own documents, with your existing access rights.",
       },
     ],
   },
@@ -294,3 +336,8 @@ export const faqs: Record<FaqKey, L<CaseFaq[]>> = {
     ],
   },
 };
+
+/** All page FAQs in every site language: Dutch and English above, French and German in faq-i18n.ts. */
+export const faqs: Record<FaqKey, L<CaseFaq[]>> = Object.fromEntries(
+  (Object.keys(baseFaqs) as FaqKey[]).map((key) => [key, { ...baseFaqs[key], ...faqI18n[key] }]),
+) as Record<FaqKey, L<CaseFaq[]>>;

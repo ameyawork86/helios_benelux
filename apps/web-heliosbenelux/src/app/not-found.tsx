@@ -2,7 +2,7 @@
 export default function GlobalNotFound() {
   return (
     <html lang="nl">
-      <body style={{ fontFamily: "system-ui, sans-serif", color: "#0b1f2a", margin: 0 }}>
+      <body style={{ fontFamily: "Poppins, system-ui, sans-serif", color: "#0b1f2a", margin: 0 }}>
         <main style={{ maxWidth: 640, margin: "12vh auto", padding: "0 20px" }}>
           <h1 style={{ color: "#00334c" }}>Deze pagina bestaat niet</h1>
           <p>

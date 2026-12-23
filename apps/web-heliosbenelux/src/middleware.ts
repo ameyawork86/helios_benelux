@@ -51,5 +51,5 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   // Only real asset/API namespaces bypass routing. Unknown dotted URLs still get the localised 404.
-  matcher: ["/((?!api/|api$|_next/|brand/|icon\\.png$|og-(?:nl|en)\\.png$|robots\\.txt$|sitemap\\.xml$|llms\\.txt$).*)"],
+  matcher: ["/((?!api/|api$|_next/|brand/|icon\\.png$|og-(?:nl|en|fr|de)\\.png$|robots\\.txt$|sitemap\\.xml$|llms\\.txt$).*)"],
 };

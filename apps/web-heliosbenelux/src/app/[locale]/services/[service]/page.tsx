@@ -12,6 +12,7 @@ import { getCase } from "@/content/cases";
 import { fill, getDictionary } from "@/content/dictionary";
 import { faqs } from "@/content/faq";
 import { servicePhotos } from "@/content/media";
+import { aiServices } from "@/content/ai-services";
 import { isServiceKey, locales, localePath, serviceKeys, type Locale, type ServiceKey } from "@/lib/i18n";
 import { serviceAction } from "@/lib/links";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
@@ -134,6 +135,32 @@ export default async function ServicePage({ params }: Props) {
           </ul>
         </div>
       </section>
+
+      {key === "ai" && (
+        <section className="section" aria-labelledby="ai-services-title">
+          <div className="container">
+            <div className="section-head section-head--row">
+              <div>
+                <h2 className="section-title" id="ai-services-title">
+                  {aiServices[locale].title}
+                </h2>
+                <p className="lead">{aiServices[locale].lead}</p>
+              </div>
+            </div>
+            <ul className="benefits" data-reveal="stagger">
+              {aiServices[locale].items.map((b, i) => (
+                <GlowCard as="li" key={b.title} className="benefit" glowColor={(["blue", "pink", "yellow"] as const)[i % 3]} style={{ "--i": i } as React.CSSProperties}>
+                  <span className="benefit__icon" aria-hidden="true">
+                    <Check size={20} />
+                  </span>
+                  <h3 className="benefit__title">{b.title}</h3>
+                  <p className="benefit__body">{b.body}</p>
+                </GlowCard>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {cases.length > 0 && (
         <section className="section">

@@ -1,6 +1,6 @@
-import type { CaseStudy } from "../case-types";
+import type { CaseStudyBase } from "../case-types";
 
-export const batchB: CaseStudy[] = [
+export const batchB: CaseStudyBase[] = [
   // ---------------------------------------------------------------------------
   {
     slug: "iot-ai-based-software-for-cnc-machines",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { htmlLang, localePath, locales, type Locale, type RouteKey } from "@/lib/i18n";
+import { htmlLang, localePath, locales, ogLocale, type Locale, type RouteKey } from "@/lib/i18n";
 import { company, siteUrl } from "@/lib/site";
 
 type PageMetaInput = {
@@ -15,17 +15,23 @@ type PageMetaInput = {
   absoluteTitle?: boolean;
 };
 
-/** The social preview image per locale (app/og-nl.png, app/og-en.png). */
+/** The social preview image per locale (app/og-nl.png, og-en.png, og-fr.png, og-de.png). */
+const ogAlt: Record<Locale, string> = {
+  nl: "Helios Benelux: een Nederlandse tech lead, jouw eigen team, binnen 3 weken aan de slag",
+  en: "Helios Benelux: a Dutch tech lead, your own team, up and running within 3 weeks",
+  fr: "Helios Benelux : un responsable technique néerlandais, votre propre équipe, opérationnelle en 3 semaines",
+  de: "Helios Benelux: ein niederländischer Tech Lead, Ihr eigenes Team, startklar in 3 Wochen",
+};
 export function ogImage(locale: Locale) {
   return {
     url: `${siteUrl}/og-${locale}.png`,
     width: 1200,
     height: 630,
-    alt: locale === "nl" ? "Helios Benelux: een Nederlandse tech lead, jouw eigen team, binnen 3 weken aan de slag" : "Helios Benelux: a Dutch tech lead, your own team, up and running within 3 weeks",
+    alt: ogAlt[locale],
   };
 }
 
-/** Canonical + hreflang (nl, en, x-default) for every page (PRD FR-G2, FR-G11). */
+/** Canonical + hreflang (nl, en, fr, de, x-default) for every page (PRD FR-G2, FR-G11). */
 export function pageMetadata({ locale, key, rest = [], title, description, noindex, alternates = true, absoluteTitle }: PageMetaInput): Metadata {
   const canonical = `${siteUrl}${localePath(locale, key, ...rest)}`;
   const languages: Record<string, string> = {};
@@ -43,8 +49,8 @@ export function pageMetadata({ locale, key, rest = [], title, description, noind
       description,
       url: canonical,
       siteName: company.brandName,
-      locale: locale === "nl" ? "nl_NL" : "en_GB",
-      alternateLocale: locale === "nl" ? ["en_GB"] : ["nl_NL"],
+      locale: ogLocale[locale],
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]),
       type: "website",
       images: [ogImage(locale)],
     },
@@ -109,7 +115,7 @@ export function organizationJsonLd() {
       contactType: "sales",
       telephone: company.phone.href.replace("tel:", ""),
       email: company.email.display,
-      availableLanguage: ["nl", "en"],
+      availableLanguage: ["nl", "en", "fr", "de"],
     },
     knowsAbout,
     parentOrganization: { "@type": "Organization", name: company.parent.name, url: company.parent.url },

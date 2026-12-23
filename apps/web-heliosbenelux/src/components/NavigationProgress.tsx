@@ -25,7 +25,7 @@ export function NavigationProgress({ locale }: { locale: Locale }) {
   }, []);
   useEffect(() => { clearTimeout(timer.current); setPending(false); }, [pathname, search]);
   return pending ? <div className="navigation-progress" role="status">
-    <span className="visually-hidden">{locale === "nl" ? "Pagina laden…" : "Loading page…"}</span>
+    <span className="visually-hidden">{({ nl: "Pagina laden…", en: "Loading page…", fr: "Chargement de la page…", de: "Seite wird geladen…" } as const)[locale]}</span>
     <span className="navigation-progress__line" aria-hidden="true" />
   </div> : null;
 }

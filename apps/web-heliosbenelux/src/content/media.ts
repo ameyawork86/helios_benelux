@@ -16,19 +16,19 @@ const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=f
 export const servicePhotos: Record<ServiceKey, Photo> = {
   team: {
     src: unsplash("1522071820081-009f0129c71c"),
-    alt: { nl: "Een team werkt samen aan laptops aan een grote tafel", en: "A team working together on laptops at a large table" },
+    alt: { nl: "Een team werkt samen aan laptops aan een grote tafel", en: "A team working together on laptops at a large table", fr: "Une équipe qui travaille sur des ordinateurs portables autour d'une grande table", de: "Ein Team arbeitet gemeinsam an Laptops an einem großen Tisch" },
   },
   advice: {
     src: unsplash("1600132806370-bf17e65e942f"),
-    alt: { nl: "Schetsen van een software-architectuur op papier", en: "Sketches of a software architecture on paper" },
+    alt: { nl: "Schetsen van een software-architectuur op papier", en: "Sketches of a software architecture on paper", fr: "Des croquis d'une architecture logicielle sur papier", de: "Skizzen einer Softwarearchitektur auf Papier" },
   },
   ai: {
     src: unsplash("1551288049-bebda4e38f71"),
-    alt: { nl: "Een dashboard met grafieken en kerncijfers op een scherm", en: "A dashboard with charts and key figures on a screen" },
+    alt: { nl: "Een dashboard met grafieken en kerncijfers op een scherm", en: "A dashboard with charts and key figures on a screen", fr: "Un tableau de bord avec graphiques et indicateurs clés sur un écran", de: "Ein Dashboard mit Diagrammen und Kennzahlen auf einem Bildschirm" },
   },
   modernisation: {
     src: unsplash("1558494949-ef010cbdcc31"),
-    alt: { nl: "Serverkasten met netwerkkabels in een datacenter", en: "Server racks with network cables in a data centre" },
+    alt: { nl: "Serverkasten met netwerkkabels in een datacenter", en: "Server racks with network cables in a data centre", fr: "Des baies de serveurs et des câbles réseau dans un centre de données", de: "Serverschränke mit Netzwerkkabeln in einem Rechenzentrum" },
   },
 };
 
@@ -36,35 +36,35 @@ export const servicePhotos: Record<ServiceKey, Photo> = {
 export const pagePhotos = {
   services: {
     src: unsplash("1531482615713-2afd69097998"),
-    alt: { nl: "Twee collega's overleggen achter een laptop", en: "Two colleagues discussing work at a laptop" },
+    alt: { nl: "Twee collega's overleggen achter een laptop", en: "Two colleagues discussing work at a laptop", fr: "Deux collègues qui échangent devant un ordinateur portable", de: "Zwei Kollegen besprechen sich an einem Laptop" },
   },
   approach: {
     src: unsplash("1552664730-d307ca884978"),
-    alt: { nl: "Een team plant een sprint met sticky notes op een wand", en: "A team planning a sprint with sticky notes on a wall" },
+    alt: { nl: "Een team plant een sprint met sticky notes op een wand", en: "A team planning a sprint with sticky notes on a wall", fr: "Une équipe qui planifie un sprint avec des post-it sur un mur", de: "Ein Team plant einen Sprint mit Haftnotizen an einer Wand" },
   },
   faster: {
     src: unsplash("1517245386807-bb43f82c33c4"),
-    alt: { nl: "Twee mensen bespreken een plan achter een laptop", en: "Two people discussing a plan at a laptop" },
+    alt: { nl: "Twee mensen bespreken een plan achter een laptop", en: "Two people discussing a plan at a laptop", fr: "Deux personnes qui discutent d'un plan devant un ordinateur portable", de: "Zwei Personen besprechen einen Plan an einem Laptop" },
   },
   builder: {
     src: unsplash("1522202176988-66273c2fd55f"),
-    alt: { nl: "Drie collega's werken lachend samen aan laptops", en: "Three colleagues working together at laptops, smiling" },
+    alt: { nl: "Drie collega's werken lachend samen aan laptops", en: "Three colleagues working together at laptops, smiling", fr: "Trois collègues souriants qui travaillent ensemble sur des ordinateurs portables", de: "Drei lächelnde Kollegen arbeiten gemeinsam an Laptops" },
   },
   work: {
     src: unsplash("1556761175-b413da4baf72"),
-    alt: { nl: "Een ontwikkelteam overlegt in een open kantoor", en: "A development team talking in an open-plan office" },
+    alt: { nl: "Een ontwikkelteam overlegt in een open kantoor", en: "A development team talking in an open-plan office", fr: "Une équipe de développement qui discute dans un open space", de: "Ein Entwicklerteam im Gespräch in einem Großraumbüro" },
   },
   insights: {
     src: unsplash("1499750310107-5fef28a66643"),
-    alt: { nl: "Een laptop, notitieblok en koffie op een houten bureau", en: "A laptop, notepad and coffee on a wooden desk" },
+    alt: { nl: "Een laptop, notitieblok en koffie op een houten bureau", en: "A laptop, notepad and coffee on a wooden desk", fr: "Un ordinateur portable, un carnet et un café sur un bureau en bois", de: "Ein Laptop, ein Notizblock und Kaffee auf einem Holzschreibtisch" },
   },
   partner: {
     src: unsplash("1521791136064-7986c2920216"),
-    alt: { nl: "Twee mensen schudden elkaar de hand", en: "Two people shaking hands" },
+    alt: { nl: "Twee mensen schudden elkaar de hand", en: "Two people shaking hands", fr: "Deux personnes qui se serrent la main", de: "Zwei Personen geben sich die Hand" },
   },
   contact: {
     src: unsplash("1497366811353-6870744d04b2"),
-    alt: { nl: "Een licht kantoor met grote ramen en een vergadertafel", en: "A bright office with large windows and a meeting table" },
+    alt: { nl: "Een licht kantoor met grote ramen en een vergadertafel", en: "A bright office with large windows and a meeting table", fr: "Un bureau lumineux avec de grandes fenêtres et une table de réunion", de: "Ein helles Büro mit großen Fenstern und einem Besprechungstisch" },
   },
 } satisfies Record<string, Photo>;
 

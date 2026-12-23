@@ -1,6 +1,6 @@
-import type { CaseStudy } from "../case-types";
+import type { CaseStudyBase } from "../case-types";
 
-export const batchE: CaseStudy[] = [
+export const batchE: CaseStudyBase[] = [
   {
     slug: "e-commerce-platform-customization",
     published: true,

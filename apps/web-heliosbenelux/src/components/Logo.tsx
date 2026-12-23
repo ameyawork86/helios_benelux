@@ -2,7 +2,7 @@ import Image from "next/image";
 
 /**
  * Helios Benelux logo: the three-hands mark (cut from the supplied logo image, public/brand/) with
- * the wordmark set as live Montserrat text, so it stays sharp at any size and can be navy on light
+ * the wordmark set as live Poppins text, so it stays sharp at any size and can be navy on light
  * grounds and white on dark ones. The supplied image itself has white lettering and is kept as
  * public/brand/helios-benelux-logo-white.png. Swap the mark for a vector original when one exists.
  */

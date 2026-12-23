@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Montserrat, Source_Serif_4 } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import "@helios/brand-tokens/benelux.css";
 import "@/styles/globals.css";
@@ -17,11 +17,8 @@ import { htmlLang, isLocale, locales } from "@/lib/i18n";
 import { ogImage, organizationJsonLd } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 
-// Editorial serif for headlines (optical sizes: tighter display cuts at large sizes), Inter for reading
-// and interface text, Montserrat only for the logo wordmark (the logo's own lettering).
-const serif = Source_Serif_4({ subsets: ["latin"], axes: ["opsz"], variable: "--font-serif", display: "swap" });
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
-const montserrat = Montserrat({ subsets: ["latin"], weight: ["400", "800"], variable: "--font-montserrat", display: "swap" });
+// One family across the Helios group sites: Poppins for headlines, reading text, interface text and the wordmark.
+const poppins = Poppins({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700", "800"], variable: "--font-poppins", display: "swap" });
 
 // Fresh CSP nonces must be applied by the server on each HTML response.
 export const dynamic = "force-dynamic";
@@ -53,7 +50,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const t = getDictionary(locale);
 
   return (
-    <html lang={htmlLang[locale]} data-scroll-behavior="smooth" className={`${serif.variable} ${inter.variable} ${montserrat.variable}`} suppressHydrationWarning>
+    <html lang={htmlLang[locale]} data-scroll-behavior="smooth" className={poppins.variable} suppressHydrationWarning>
       {/* Extensions such as Grammarly can add body attributes before hydration. Descendant checks stay enabled. */}
       <body suppressHydrationWarning>
         <NavigationProgress locale={locale} />

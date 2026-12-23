@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n";
 
 /**
  * Social preview image (Open Graph and X), 1200 x 630: the sunrise banner in one frame.
- * Served as static PNGs at /og-nl.png and /og-en.png (paths with an extension, so the locale
+ * Served as static PNGs at /og-nl.png, /og-en.png, /og-fr.png and /og-de.png (paths with an extension, so the locale
  * middleware leaves them alone), generated once at build time.
  */
 export const ogSize = { width: 1200, height: 630 };
@@ -14,12 +14,16 @@ export const ogSize = { width: 1200, height: 630 };
 const tagline: Record<Locale, string> = {
   nl: "Nederlandse regie · remote engineeringteam · binnen 3 weken van start",
   en: "Dutch leadership · remote engineering team · started within 3 weeks",
+  fr: "Pilotage néerlandais · équipe d'ingénieurs à distance · opérationnelle en 3 semaines",
+  de: "Niederländische Leitung · Remote-Entwicklungsteam · startklar in 3 Wochen",
 };
 
 export async function renderOgImage(locale: Locale) {
   const t = getDictionary(locale);
   const logo = await readFile(join(process.cwd(), "public", "brand", "helios-benelux-logo-white.png"));
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
+  const font = (weight: 400 | 700) => readFile(join(process.cwd(), "public", "fonts", `poppins-${weight}.woff`));
+  const [regular, bold] = await Promise.all([font(400), font(700)]);
   const lines = t.hero.title;
   const accents = t.hero.titleAccent;
 
@@ -36,7 +40,7 @@ export async function renderOgImage(locale: Locale) {
           overflow: "hidden",
           background: "linear-gradient(180deg, #001520 0%, #00293d 62%, #0a3550 100%)",
           color: "#f4efe6",
-          fontFamily: "sans-serif",
+          fontFamily: "Poppins",
         }}
       >
         {/* Warm glow and the rising sun, cut by the bottom edge */}
@@ -100,6 +104,12 @@ export async function renderOgImage(locale: Locale) {
         </div>
       </div>
     ),
-    { ...ogSize },
+    {
+      ...ogSize,
+      fonts: [
+        { name: "Poppins", data: regular, weight: 400, style: "normal" },
+        { name: "Poppins", data: bold, weight: 700, style: "normal" },
+      ],
+    },
   );
 }

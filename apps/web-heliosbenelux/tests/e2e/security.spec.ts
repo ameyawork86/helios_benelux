@@ -137,7 +137,7 @@ test("draft articles are not published and all work industries have results", as
   expect((await request.get("/en/insights/nearshore-or-offshore")).status()).toBe(404);
   await page.goto("/");
   await expect(page.locator("#insights-title")).toHaveCount(0);
-  expect(await page.locator("h1").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Source Serif 4");
+  expect(await page.locator("h1").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Poppins");
   await page.goto("/en/our-work");
   await expect(page.locator(".filter__grid > li")).toHaveCount(25);
   await page.getByRole("button", { name: "IT & communication", exact: true }).click();

@@ -19,7 +19,7 @@ test("all public page variants round-trip, switch languages, and are already can
       assert.deepEqual(parsed, { locale, key, rest });
       assert.equal(canonicalPublicPath(url), url);
       assert.equal(currentPublicPath(internalPath(parsed)), url);
-      assert.equal(switchLocalePath(switchLocalePath(url, locale === "nl" ? "en" : "nl"), locale), url);
+      for (const other of locales) assert.equal(switchLocalePath(switchLocalePath(url, other), locale), url);
     }
   }
 });

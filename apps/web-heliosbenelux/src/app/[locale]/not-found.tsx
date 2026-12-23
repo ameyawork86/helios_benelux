@@ -9,11 +9,14 @@ import { SunHero } from "@/components/SunHero";
 const copy = {
   nl: { title: "Deze pagina bestaat niet", accent: "bestaat niet", body: "De pagina die je zoekt is verplaatst of bestaat niet meer.", home: "Naar de homepage", href: "/" },
   en: { title: "This page does not exist", accent: "does not exist", body: "The page you are looking for has moved or no longer exists.", home: "Go to the homepage", href: "/en" },
+  fr: { title: "Cette page n'existe pas", accent: "n'existe pas", body: "La page que vous cherchez a été déplacée ou n'existe plus.", home: "Aller à l'accueil", href: "/fr" },
+  de: { title: "Diese Seite existiert nicht", accent: "existiert nicht", body: "Die gesuchte Seite wurde verschoben oder existiert nicht mehr.", home: "Zur Startseite", href: "/de" },
 };
 
 export default function NotFound() {
   const pathname = usePathname() ?? "/";
-  const t = pathname === "/en" || pathname.startsWith("/en/") ? copy.en : copy.nl;
+  const first = pathname.split("/")[1];
+  const t = first === "en" || first === "fr" || first === "de" ? copy[first] : copy.nl;
   return (
     <SunHero
       title={t.title}

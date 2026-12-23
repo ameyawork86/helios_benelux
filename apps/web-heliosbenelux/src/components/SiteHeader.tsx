@@ -21,7 +21,7 @@ export type HeaderData = {
   featured?: { label: string; title: string; industry: string; metric?: string; href: string; photo: string; cta: string };
   contact: { title: string; phone: { display: string; href: string }; email: { display: string; href: string } };
   t: { cta: string; menu: string; close: string; mainNav: string };
-  lang: { label: string; ariaLabel: string; code: string };
+  lang: { label: string };
 };
 
 /** A path is "in" a section when it is that page or one below it (/ons-werk covers /ons-werk/case). */
@@ -238,7 +238,7 @@ export function SiteHeader({ locale, data }: { locale: Locale; data: HeaderData 
           </nav>
 
           <div className="site-header__actions">
-            <LanguageSwitcher locale={locale} label={data.lang.label} ariaLabel={data.lang.ariaLabel} code={data.lang.code} />
+            <LanguageSwitcher locale={locale} label={data.lang.label} />
             <Link href={data.contactHref} className="btn btn--primary btn--sm site-header__cta">
               {data.t.cta}
               <ArrowRight size={16} />

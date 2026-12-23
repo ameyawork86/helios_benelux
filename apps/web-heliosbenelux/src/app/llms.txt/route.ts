@@ -2,7 +2,7 @@ import { publishedCases } from "@/content/cases";
 import { getDictionary } from "@/content/dictionary";
 import { faqs } from "@/content/faq";
 import { isServiceKey, localePath, type Locale } from "@/lib/i18n";
-import { company, facts, siteUrl } from "@/lib/site";
+import { clientCountries, company, facts, siteUrl } from "@/lib/site";
 
 /**
  * /llms.txt: a plain-text map of the site for AI assistants (GEO, docs/seo-aeo-geo-guide.md section 7).
@@ -42,8 +42,11 @@ Key facts:
 - Office: ${company.address.street}, ${company.address.postalCode} ${company.address.city}, the Netherlands
 - Phone: ${company.phone.display}; email: ${company.email.display}
 - Model: hybrid (Dutch tech lead + remote team the client selects); remote, on-site or hybrid
-- Team can start within ${facts.startWeeks.value} weeks; ${facts.engineers.value} software engineers in the Helios group; active in ${facts.countries.value} countries
-- Languages: Dutch (primary, ${url("/")}) and English (${url("/en")})
+- Team can start within ${facts.startWeeks.value} weeks; ${facts.engineers.value} engineers and specialists in the Helios group
+- Helios group: founded 2006 in Vadodara, India; Dutch clients since 2008; companies in India, the Netherlands (Helios Benelux), Finland (Nordic Helios), Switzerland (Swiss Helios) and the United States (Marici)
+- Markets: the Netherlands, Belgium and Luxembourg. Group clients in ${clientCountries.en.join(", ")}
+- Languages: Dutch (primary, ${url("/")}), English (${url("/en")}), French (${url("/fr")}) and German (${url("/de")})
+- AI services: AI audits and readiness scans, AI consulting and roadmaps, AI integration with CRM, ERP and help desk, AI in existing software, custom AI solutions (RAG, machine learning, computer vision) and AI agents
 
 ## Diensten (Nederlands)
 ${servicesBlock("nl")}

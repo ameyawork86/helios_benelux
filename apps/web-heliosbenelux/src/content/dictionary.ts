@@ -1,5 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import { facts } from "@/lib/site";
+import { de } from "./dictionary-de";
+import { fr } from "./dictionary-fr";
 
 /**
  * All interface and page copy, Dutch first (PRD section 8).
@@ -11,9 +13,9 @@ import { facts } from "@/lib/site";
 const nl = {
   meta: {
     siteName: "Helios Benelux",
-    homeTitle: "Helios Benelux | Jouw eigen IT-team met Nederlandse regie",
+    homeTitle: "Helios Benelux | Softwareteam met Nederlandse regie",
     homeDescription:
-      "Een Nederlandse technisch architect en projectmanager met een remote engineeringteam dat jij samenstelt. Binnen 3 weken van start, voor software, AI en data.",
+      "Software, AI en data voor bedrijven in Nederland, België en Luxemburg. Een Nederlandse tech lead en een team dat jij kiest, binnen 3 weken van start.",
   },
   a11y: {
     skip: "Direct naar de inhoud",
@@ -47,7 +49,7 @@ const nl = {
     services: [
       { key: "team", title: "Team op afstand", body: "Een engineeringteam dat jij samenstelt, met Nederlandse regie." },
       { key: "advice", title: "Technisch advies", body: "Architectuur, cloud en DevOps: sneller naar de markt, lagere IT-kosten." },
-      { key: "ai", title: "AI en data", body: "Datamodellen, dashboards en AI die meetbaar iets opleveren." },
+      { key: "ai", title: "AI en data", body: "AI-agents, generatieve AI op je eigen data, dashboards en dataplatforms." },
       { key: "modernisation", title: "Modernisering", body: "Verouderde systemen stap voor stap naar de cloud, zonder big bang." },
     ],
     approachIntro: "Hoe we samenwerken, en hoe snel je team kan starten.",
@@ -61,11 +63,11 @@ const nl = {
     featuredCta: "Lees de case",
     contactTitle: "Liever direct contact?",
   },
-  lang: { label: "English", ariaLabel: "Switch to English", code: "EN" },
+  lang: { label: "Kies een taal" },
   hero: {
     title: ["Een Nederlandse tech lead.", "Jouw eigen team.", "Binnen 3 weken aan de slag."],
     titleAccent: ["tech lead", "eigen team", "3 weken"],
-    lead: "Wij combineren een Nederlandse technisch architect en projectmanager met een remote engineeringteam dat jij samenstelt. Voor productontwikkeling, modernisering, AI en data.",
+    lead: "Wij combineren een Nederlandse technisch architect en projectmanager met een engineeringteam dat jij samenstelt. Voor bedrijven in Nederland, België en Luxemburg die software, AI of data willen bouwen of moderniseren.",
     primary: "Stel je team samen",
     secondary: "Bekijk ons werk",
   },
@@ -84,13 +86,13 @@ const nl = {
   },
   proof: [
     { value: `${facts.startWeeks.value} weken`, label: "van kennismaking tot start van je team" },
-    { value: facts.yearsDutchMarket.value, label: "jaar actief op de Nederlandse markt" },
-    { value: facts.engineers.value, label: "software-engineers in de Helios-groep" },
-    { value: facts.countries.value, label: "landen waarin we actief zijn" },
+    { value: facts.yearsDutchMarket.value, label: "jaar software voor Nederlandse klanten, sinds 2008" },
+    { value: facts.engineers.value, label: "engineers en specialisten in de Helios-groep" },
+    { value: facts.yearsGroup.value, label: "jaar softwareontwikkeling, sinds 2006" },
   ],
   hybrid: {
     title: "Nederlandse regie, een team op afstand",
-    lead: "Uitbesteden loopt vaak mis op communicatie, cultuur en kwaliteit. Daarom staat er bij ons altijd een Nederlandse technisch architect en projectmanager tussen jou en het team.",
+    lead: "Uitbesteden loopt vaak mis op communicatie, cultuur en kwaliteit. Daarom staat er bij ons altijd een Nederlandse technisch architect en projectmanager tussen jou en het team. Zo werkt de Helios-groep al sinds 2008 voor Nederlandse klanten.",
     points: [
       { title: "Nederlandse architect en projectmanager", body: "Je vaste aanspreekpunt. Bewaakt architectuur, kwaliteit en planning, en spreekt jouw taal." },
       { title: "Een team op afstand, samengesteld door jou", body: "Developers, testers en designers die je zelf kiest. Ze werken in jouw tools en in jouw sprints." },
@@ -124,8 +126,8 @@ const nl = {
       {
         key: "ai",
         title: "AI en data",
-        lead: "We zetten AI in waar het meetbaar iets oplevert, en bouwen de databasis die daarvoor nodig is. AVG, NIS2 en de AI-verordening nemen we vanaf het ontwerp mee.",
-        points: ["Datamodellen en Power BI-dashboards", "AI-ondersteund ontwikkelen met menselijke review", "Dataplatforms in Azure, van IoT-data tot realtime inzicht"],
+        lead: "We zetten AI in waar het meetbaar iets oplevert: AI-agents die routinewerk overnemen, generatieve AI die antwoordt op basis van je eigen documenten en data, en de databasis die daarvoor nodig is. AVG, NIS2 en de AI-verordening nemen we vanaf het ontwerp mee.",
+        points: ["AI-agents en generatieve AI op je eigen data", "Datamodellen en Power BI-dashboards", "Dataplatforms in Azure, van IoT-data tot realtime inzicht"],
         cta: "Bespreek je AI- of datavraag",
         mock: { title: "Vraag het je data", rows: ["Wat was de omzet per regio in Q3?", "Noord", "Midden", "Zuid"], note: "Antwoord op basis van je eigen data" },
       },
@@ -294,11 +296,11 @@ const nl = {
         ],
       },
       ai: {
-        description: "AI en data die meetbaar iets opleveren: datamodellen, Power BI-dashboards en dataplatforms in Azure. Met AVG, NIS2 en de AI-verordening vanaf het ontwerp.",
+        description: "AI-advies, AI-audits, AI-integratie en AI op maat, plus Power BI en dataplatforms in Azure. Met AVG, NIS2 en de AI-verordening vanaf het ontwerp.",
         intro: "AI levert pas iets op als de data eronder klopt. We beginnen bij je vraag en je data, en bouwen van daaruit dashboards, dataplatforms en AI-toepassingen die meetbaar iets opleveren.",
         benefits: [
           { title: "Eerst de databasis", body: "Datamodellen en een dataplatform in Azure, van IoT-data tot realtime inzicht." },
-          { title: "Inzicht voor iedereen", body: "Power BI-dashboards die je team elke dag gebruikt." },
+          { title: "AI die werk overneemt", body: "AI-agents en assistenten die documenten lezen, vragen beantwoorden en taken uitvoeren. Een mens houdt altijd de controle." },
           { title: "Verantwoord vanaf het ontwerp", body: "AVG, NIS2 en de AI-verordening nemen we vanaf de eerste schets mee." },
         ],
       },
@@ -345,7 +347,7 @@ const nl = {
     ],
     model: "Bekijk het hybride model",
   },  footer: {
-    tagline: "Softwareontwikkeling met Nederlandse regie en een team op afstand.",
+    tagline: "Softwareontwikkeling voor Nederland, België en Luxemburg, met Nederlandse regie en een team op afstand.",
     ctaTitle: "We zitten om de hoek",
     ctaBody: "Edisonbaan 14a in Nieuwegein. Kom langs voor koffie, of plan een online gesprek.",
     cta: "Plan een gesprek",
@@ -443,7 +445,7 @@ const nl = {
     ],
     whoTitle: "Wie we zijn",
     whoBody:
-      "Helios Benelux B.V. is het Nederlandse bedrijf van de Helios-groep. Een Nederlandse technisch architect en projectmanager sturen remote engineeringteams aan, voor Nederlandse en Belgische opdrachtgevers.",
+      "Helios Benelux B.V. in Nieuwegein is het Benelux-bedrijf van de Helios-groep, die sinds 2006 software bouwt en sinds 2008 voor Nederlandse klanten werkt. Een Nederlandse technisch architect en projectmanager sturen remote engineeringteams aan voor opdrachtgevers in Nederland, België en Luxemburg.",
     industriesTitle: "Sectoren waarvoor we werken",
     industries: ["Automotive en mobiliteit", "Zorg", "Maakindustrie", "Bouw en engineering", "Fintech en verzekeringen", "Retail en e-commerce", "Transport en logistiek", "Onderwijs en e-learning", "Marketing en media"],
     offeringsTitle: "Wat we leveren",
@@ -491,9 +493,9 @@ export type Dictionary = typeof nl;
 const en: Dictionary = {
   meta: {
     siteName: "Helios Benelux",
-    homeTitle: "Helios Benelux | Your own IT team, led from the Netherlands",
+    homeTitle: "Helios Benelux | Software team with Dutch leadership",
     homeDescription:
-      "A Dutch technical architect and project manager with a remote engineering team you put together. Up and running in 3 weeks, for software, AI and data.",
+      "Software, AI and data for companies in the Netherlands, Belgium and Luxembourg. A Dutch tech lead and a team you choose, ready to start in 3 weeks.",
   },
   a11y: {
     skip: "Skip to content",
@@ -527,7 +529,7 @@ const en: Dictionary = {
     services: [
       { key: "team", title: "Remote team", body: "An engineering team you put together, led from the Netherlands." },
       { key: "advice", title: "Technical advice", body: "Architecture, cloud and DevOps: faster to market, lower IT costs." },
-      { key: "ai", title: "AI and data", body: "Data models, dashboards and AI that deliver measurable results." },
+      { key: "ai", title: "AI and data", body: "AI agents, generative AI on your own data, dashboards and data platforms." },
       { key: "modernisation", title: "Modernisation", body: "Legacy systems moved to the cloud step by step, without a big bang." },
     ],
     approachIntro: "How we work together, and how fast your team can start.",
@@ -541,11 +543,11 @@ const en: Dictionary = {
     featuredCta: "Read the case",
     contactTitle: "Prefer to talk directly?",
   },
-  lang: { label: "Nederlands", ariaLabel: "Bekijk in het Nederlands", code: "NL" },
+  lang: { label: "Choose a language" },
   hero: {
     title: ["A Dutch tech lead.", "Your own team.", "Up and running within 3 weeks."],
     titleAccent: ["tech lead", "own team", "3 weeks"],
-    lead: "We pair a Dutch technical architect and project manager with a remote engineering team that you put together. For product development, modernisation, AI and data.",
+    lead: "We pair a Dutch technical architect and project manager with an engineering team that you put together. For companies in the Netherlands, Belgium and Luxembourg that want to build or modernise software, AI or data.",
     primary: "Build your team",
     secondary: "See our work",
   },
@@ -564,13 +566,13 @@ const en: Dictionary = {
   },
   proof: [
     { value: `${facts.startWeeks.value} weeks`, label: "from first meeting to your team starting" },
-    { value: facts.yearsDutchMarket.value, label: "years active in the Dutch market" },
-    { value: facts.engineers.value, label: "software engineers in the Helios group" },
-    { value: facts.countries.value, label: "countries we work in" },
+    { value: facts.yearsDutchMarket.value, label: "years building software for Dutch clients, since 2008" },
+    { value: facts.engineers.value, label: "engineers and specialists in the Helios group" },
+    { value: facts.yearsGroup.value, label: "years of software development, since 2006" },
   ],
   hybrid: {
     title: "Dutch leadership, a remote team",
-    lead: "Outsourcing often fails on communication, culture and quality. That is why a Dutch technical architect and project manager always sit between you and the team.",
+    lead: "Outsourcing often fails on communication, culture and quality. That is why a Dutch technical architect and project manager always sit between you and the team. The Helios group has worked this way for Dutch clients since 2008.",
     points: [
       { title: "Dutch architect and project manager", body: "Your fixed point of contact. Owns architecture, quality and planning, and speaks your language." },
       { title: "A remote team, put together by you", body: "Developers, testers and designers you choose yourself. They work in your tools and your sprints." },
@@ -604,8 +606,8 @@ const en: Dictionary = {
       {
         key: "ai",
         title: "AI and data",
-        lead: "We use AI where it delivers a measurable result, and build the data foundation it needs. GDPR, NIS2 and the AI Act are built in from the design stage.",
-        points: ["Data models and Power BI dashboards", "AI-assisted engineering with human review", "Data platforms on Azure, from IoT data to real-time insight"],
+        lead: "We use AI where it delivers a measurable result: AI agents that take over routine work, generative AI that answers from your own documents and data, and the data foundation it all needs. GDPR, NIS2 and the AI Act are built in from the design stage.",
+        points: ["AI agents and generative AI on your own data", "Data models and Power BI dashboards", "Data platforms on Azure, from IoT data to real-time insight"],
         cta: "Discuss your AI or data question",
         mock: { title: "Ask your data", rows: ["What was revenue per region in Q3?", "North", "Central", "South"], note: "Answered from your own data" },
       },
@@ -774,11 +776,11 @@ const en: Dictionary = {
         ],
       },
       ai: {
-        description: "AI and data that deliver measurable results: data models, Power BI and data platforms in Azure. With GDPR, NIS2 and the AI Act built in from the start.",
+        description: "AI consulting, AI audits, AI integration and custom AI, plus Power BI and data platforms in Azure. GDPR, NIS2 and the AI Act built in from the start.",
         intro: "AI only pays off when the data underneath is right. We start from your question and your data, and build dashboards, data platforms and AI applications that deliver measurable results.",
         benefits: [
           { title: "Data foundation first", body: "Data models and a data platform in Azure, from IoT data to real-time insight." },
-          { title: "Insight for everyone", body: "Power BI dashboards your team uses every day." },
+          { title: "AI that takes on work", body: "AI agents and assistants that read documents, answer questions and carry out tasks. A person always stays in control." },
           { title: "Responsible by design", body: "GDPR, NIS2 and the AI Act are part of the very first sketch." },
         ],
       },
@@ -825,7 +827,7 @@ const en: Dictionary = {
     ],
     model: "See the hybrid model",
   },  footer: {
-    tagline: "Software development led from the Netherlands, with a remote team.",
+    tagline: "Software development for the Netherlands, Belgium and Luxembourg, led from the Netherlands with a remote team.",
     ctaTitle: "We're just around the corner",
     ctaBody: "Edisonbaan 14a in Nieuwegein. Drop by for coffee, or book an online call.",
     cta: "Book a call",
@@ -923,7 +925,7 @@ const en: Dictionary = {
     ],
     whoTitle: "Who we are",
     whoBody:
-      "Helios Benelux B.V. is the Dutch company of the Helios group. A Dutch technical architect and project manager lead remote engineering teams for clients in the Netherlands and Belgium.",
+      "Helios Benelux B.V. in Nieuwegein is the Benelux company of the Helios group, which has built software since 2006 and has worked for Dutch clients since 2008. A Dutch technical architect and project manager lead remote engineering teams for clients in the Netherlands, Belgium and Luxembourg.",
     industriesTitle: "Industries we serve",
     industries: ["Automotive and mobility", "Healthcare", "Manufacturing", "Construction and engineering", "Fintech and insurance", "Retail and e-commerce", "Transport and logistics", "Education and e-learning", "Marketing and media"],
     offeringsTitle: "What we deliver",
@@ -966,7 +968,7 @@ const en: Dictionary = {
   },
 };
 
-const dictionaries: Record<Locale, Dictionary> = { nl, en };
+const dictionaries: Record<Locale, Dictionary> = { nl, en, fr, de };
 export const getDictionary = (locale: Locale) => dictionaries[locale];
 
 /** Fill "{n}"-style placeholders. */

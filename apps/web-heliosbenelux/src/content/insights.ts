@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { insightsI18n } from "./insights-i18n";
 
 /**
  * Insights (blog / news). Sample articles written for the redesign.
@@ -26,7 +27,14 @@ export type Insight = {
   body: L<Block[]>;
 };
 
-export const insights: Insight[] = [
+/** Articles are written in Dutch and English here; French and German live in insights-i18n.ts. */
+type InsightBase = Omit<Insight, "title" | "excerpt" | "body"> & {
+  title: Pick<L, "nl" | "en">;
+  excerpt: Pick<L, "nl" | "en">;
+  body: Pick<L<Block[]>, "nl" | "en">;
+};
+
+const baseInsights: InsightBase[] = [
   {
     slug: "nearshore-or-offshore",
     reviewed: false,
@@ -186,6 +194,17 @@ export const insights: Insight[] = [
     },
   },
 ];
+
+export const insights: Insight[] = baseInsights.map((i) => {
+  const t = insightsI18n[i.slug];
+  if (!t) throw new Error(`Insight "${i.slug}" needs a French and a German version (src/content/insights-i18n.ts).`);
+  return {
+    ...i,
+    title: { ...i.title, fr: t.fr.title, de: t.de.title },
+    excerpt: { ...i.excerpt, fr: t.fr.excerpt, de: t.de.excerpt },
+    body: { ...i.body, fr: t.fr.body, de: t.de.body },
+  };
+});
 
 export const publishedInsights = insights.filter((i) => i.reviewed);
 export const getInsight = (slug: string) => publishedInsights.find((i) => i.slug === slug);

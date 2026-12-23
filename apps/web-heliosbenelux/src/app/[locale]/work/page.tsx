@@ -75,7 +75,7 @@ export default async function WorkPage({ params }: Props) {
 
       <section className="section section--flush-top">
         <div className="container">
-          <FilterGrid items={items} options={industries} label={w.filterLabel} allLabel={w.filterAll} countTemplate={w.count} emptyText={locale === "nl" ? "Geen projecten in deze sector." : "No projects in this industry."} />
+          <FilterGrid items={items} options={industries} label={w.filterLabel} allLabel={w.filterAll} countTemplate={w.count} emptyText={({ nl: "Geen projecten in deze sector.", en: "No projects in this industry.", fr: "Aucun projet dans ce secteur.", de: "Keine Projekte in dieser Branche." } as const)[locale]} />
         </div>
       </section>
     </>

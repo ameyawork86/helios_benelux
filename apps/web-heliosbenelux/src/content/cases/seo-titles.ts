@@ -1,11 +1,11 @@
-import type { L } from "../case-types";
+import type { L2 } from "../case-types";
 
 /**
  * Short search titles for the case pages (title tag, Open Graph, X), so results do not cut them off.
  * At most 44 characters each: with " | Helios Benelux" the full title stays near 60. The page itself
  * keeps the full, descriptive case title as its H1.
  */
-export const caseSeoTitles: Record<string, L<string>> = {
+export const caseSeoTitles: Record<string, L2<string>> = {
   "web-based-email-service": { nl: "SaaS-webmail voor 6 miljoen gebruikers", en: "SaaS webmail for 6 million users" },
   "cloud-based-solution-for-staff-augmentation-process": { nl: "Detacheringssoftware naar multi-tenant SaaS", en: "Staffing software moved to multi-tenant SaaS" },
   "smart-bike-renting-system": { nl: "Platform voor online fietsverhuur, Amsterdam", en: "Online bike rental platform, Amsterdam" },
